@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Pembelajaran Kimia</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;500;700&display=swap');
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .heading-serif {
+      font-family: 'Merriweather', serif;
+    }
+
+    .card-glass {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .tab-active {
+      border-bottom: 3px solid #667eea;
+      color: #667eea;
+    }
+
+    .tab-inactive {
+      border-bottom: 2px solid #e5e7eb;
+      color: #9ca3af;
+    }
+
+    .concept-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .concept-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(102, 126, 234, 0.2);
+    }
+
+    .yes-example {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    .no-example {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .highlight-box {
+      border-left: 4px solid #667eea;
+      background: #f3f4f6;
+      padding: 1rem;
+      border-radius: 0.5rem;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-br from-purple-600 via-purple-700 to-purple-900">
+  <div id="app" class="h-full w-full overflow-auto"><!-- Header -->
+   <header class="w-full bg-gradient-to-r from-purple-800 to-purple-900 text-white p-6 shadow-lg">
+    <div class="max-w-6xl mx-auto">
+     <h1 id="main-title" class="heading-serif text-4xl font-bold mb-2">Model Pembelajaran Kimia</h1>
+     <p class="text-purple-100">Ekspositori &amp; Concept Attainment</p>
+    </div>
+   </header><!-- Navigation Tabs -->
+   <nav class="w-full bg-white shadow-md sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto flex overflow-x-auto"><button class="tab-btn px-6 py-4 font-semibold text-lg tab-active flex-shrink-0" data-tab="landasan"> 📚 Landasan Teoretis </button> <button class="tab-btn px-6 py-4 font-semibold text-lg tab-inactive flex-shrink-0" data-tab="sintaks"> 🔄 Sintaks Concept Attainment </button> <button class="tab-btn px-6 py-4 font-semibold text-lg tab-inactive flex-shrink-0" data-tab="perbandingan"> ⚖️ Perbandingan Analitis </button> <button class="tab-btn px-6 py-4 font-semibold text-lg tab-inactive flex-shrink-0" data-tab="studi"> 🧪 Studi Kasus Redoks </button> <button class="tab-btn px-6 py-4 font-semibold text-lg tab-inactive flex-shrink-0" data-tab="kuis"> ✅ Evaluasi Diri </button>
+    </div>
+   </nav><!-- Content Area -->
+   <main class="w-full">
+    <div class="max-w-6xl mx-auto p-6"><!-- 1. Landasan Teoretis -->
+     <section id="landasan" class="tab-content fade-in">
+      <div class="space-y-6"><!-- Model Ekspositori -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <div class="flex items-start gap-4 mb-4">
+         <div class="text-4xl">
+          📖
+         </div>
+         <h2 class="heading-serif text-3xl font-bold text-gray-800">A. Model Ekspositori</h2>
+        </div>
+        <p class="text-gray-600 mb-4">Model ini berakar pada teori belajar kognitif klasik dan direct instruction. Guru menjadi sumber utama informasi dan menyampaikan konsep secara sistematis.</p>
+        <h3 class="font-bold text-lg text-purple-700 mb-3">Karakteristik Utama:</h3>
+        <ul class="space-y-2 mb-6">
+         <li class="flex items-start gap-3"><span class="text-purple-600 font-bold">▸</span> <span><strong>Pendekatan Deduktif</strong> - Aturan → Contoh</span></li>
+         <li class="flex items-start gap-3"><span class="text-purple-600 font-bold">▸</span> <span><strong>Berpusat pada Guru</strong> - Guru sebagai sumber utama</span></li>
+         <li class="flex items-start gap-3"><span class="text-purple-600 font-bold">▸</span> <span><strong>Efisien untuk Materi Faktual</strong> - Cocok untuk pengenalan konsep</span></li>
+        </ul>
+        <h3 class="font-bold text-lg text-purple-700 mb-3">Contoh Implementasi (Topik: Perubahan Kimia – SMA):</h3>
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 mb-4">
+         <ol class="space-y-2 text-sm">
+          <li class="flex gap-2"><span class="font-bold text-purple-600">1.</span> <span>Guru mendefinisikan perubahan kimia</span></li>
+          <li class="flex gap-2"><span class="font-bold text-purple-600">2.</span> <span>Menjelaskan indikator: terbentuk zat baru, perubahan energi, tidak dapat kembali</span></li>
+          <li class="flex gap-2"><span class="font-bold text-purple-600">3.</span> <span>Memberikan contoh: pembakaran Mg, perkaratan besi</span></li>
+          <li class="flex gap-2"><span class="font-bold text-purple-600">4.</span> <span>Latihan soal klasifikasi perubahan</span></li>
+         </ol>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+         <div class="highlight-box bg-green-50">
+          <h4 class="font-bold text-green-800 mb-2">✓ Kelebihan</h4>
+          <ul class="text-sm text-gray-700 space-y-1">
+           <li>• Waktu efisien</li>
+           <li>• Struktur sistematis</li>
+           <li>• Cocok untuk kelas besar</li>
+          </ul>
+         </div>
+         <div class="highlight-box bg-red-50">
+          <h4 class="font-bold text-red-800 mb-2">✗ Keterbatasan</h4>
+          <ul class="text-sm text-gray-700 space-y-1">
+           <li>• Mahasiswa cenderung pasif</li>
+           <li>• Risiko hafalan tanpa pemahaman</li>
+           <li>• Retensi jangka panjang rendah</li>
+          </ul>
+         </div>
+        </div>
+       </div><!-- Model Concept Attainment -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <div class="flex items-start gap-4 mb-4">
+         <div class="text-4xl">
+          🎯
+         </div>
+         <h2 class="heading-serif text-3xl font-bold text-gray-800">B. Model Concept Attainment</h2>
+        </div>
+        <p class="text-gray-600 mb-4">Model yang dikembangkan oleh Jerome Bruner ini berlandaskan teori konstruktivisme. Mahasiswa menemukan konsep melalui analisis contoh dan bukan contoh.</p>
+        <h3 class="font-bold text-lg text-purple-700 mb-3">Karakteristik Utama:</h3>
+        <ul class="space-y-2 mb-6">
+         <li class="flex items-start gap-3"><span class="text-purple-600 font-bold">▸</span> <span><strong>Pendekatan Induktif</strong> - Contoh → Aturan</span></li>
+         <li class="flex items-start gap-3"><span class="text-purple-600 font-bold">▸</span> <span><strong>Berpusat pada Mahasiswa</strong> - Siswa sebagai penemu konsep</span></li>
+         <li class="flex items-start gap-3"><span class="text-purple-600 font-bold">▸</span> <span><strong>Mendorong Berpikir Kritis</strong> - Analisis mendalam</span></li>
+         <li class="flex items-start gap-3"><span class="text-purple-600 font-bold">▸</span> <span><strong>Keterampilan Klasifikasi</strong> - Berpikir ilmiah</span></li>
+        </ul>
+        <div class="highlight-box bg-blue-50 border-l-4 border-blue-600">
+         <p class="text-gray-700"><strong>💡 Filosofi:</strong> Mahasiswa menemukan konsep melalui pengalaman langsung dengan contoh dan bukan contoh, bukan hanya menerima penjelasan dari guru.</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- 2. Sintaks Concept Attainment -->
+     <section id="sintaks" class="tab-content hidden fade-in">
+      <div class="space-y-6">
+       <h2 class="heading-serif text-3xl font-bold text-white mb-4">🔄 Sintaks Concept Attainment</h2><!-- Fase 1 -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <h3 class="heading-serif text-2xl font-bold text-purple-800 mb-4">Fase 1: Penyajian Data &amp; Identifikasi Konsep</h3>
+        <p class="text-gray-700 mb-4">Dosen menyajikan kartu contoh (Yes) dan bukan contoh (No). Mahasiswa mengamati pola dan mengidentifikasi atribut kritis.</p>
+        <h4 class="font-bold text-lg text-purple-700 mb-3">Contoh Topik: Perubahan Kimia</h4>
+        <div class="comparison-grid mb-6">
+         <div class="yes-example rounded-lg p-6 text-white shadow-lg">
+          <h5 class="font-bold text-xl mb-3">✅ CONTOH (YES)</h5>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2"><span class="bg-white text-green-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span> <span>Pembakaran kertas</span></li>
+           <li class="flex items-center gap-2"><span class="bg-white text-green-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span> <span>Besi berkarat</span></li>
+           <li class="flex items-center gap-2"><span class="bg-white text-green-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span> <span>Reaksi cuka + soda kue</span></li>
+          </ul>
+         </div>
+         <div class="no-example rounded-lg p-6 text-white shadow-lg">
+          <h5 class="font-bold text-xl mb-3">❌ BUKAN CONTOH (NO)</h5>
+          <ul class="space-y-2 text-sm">
+           <li class="flex items-center gap-2"><span class="bg-white text-red-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">1</span> <span>Es mencair</span></li>
+           <li class="flex items-center gap-2"><span class="bg-white text-red-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">2</span> <span>Air mendidih</span></li>
+           <li class="flex items-center gap-2"><span class="bg-white text-red-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">3</span> <span>Kertas dipotong</span></li>
+          </ul>
+         </div>
+        </div>
+        <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+         <h5 class="font-bold text-yellow-800 mb-2">🤔 Mahasiswa Melakukan:</h5>
+         <ul class="text-sm text-gray-700 space-y-1">
+          <li>• Mengamati pola dari contoh dan bukan contoh</li>
+          <li>• Mengajukan hipotesis tentang atribut kritis</li>
+          <li>• Mengidentifikasi ciri-ciri perubahan kimia</li>
+         </ul>
+        </div>
+       </div><!-- Fase 2 -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <h3 class="heading-serif text-2xl font-bold text-purple-800 mb-4">Fase 2: Pengujian Hipotesis</h3>
+        <p class="text-gray-700 mb-4">Mahasiswa menguji dugaan mereka dengan contoh tambahan yang diberikan dosen.</p>
+        <div class="bg-purple-50 p-4 rounded-lg">
+         <p class="text-gray-700"><strong>Contoh Pertanyaan:</strong> "Apakah proses memasak telur termasuk perubahan kimia? Jelaskan alasannya!"</p>
+        </div>
+       </div><!-- Fase 3 -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <h3 class="heading-serif text-2xl font-bold text-purple-800 mb-4">Fase 3: Analisis Proses Berpikir</h3>
+        <p class="text-gray-700 mb-4">Diskusi reflektif untuk memahami proses kognitif siswa.</p>
+        <div class="space-y-3">
+         <div class="p-3 bg-gray-50 rounded border-l-4 border-purple-500">
+          <p class="font-semibold text-gray-800">❓ Bagaimana Anda menemukan konsep?</p>
+         </div>
+         <div class="p-3 bg-gray-50 rounded border-l-4 border-purple-500">
+          <p class="font-semibold text-gray-800">❓ Atribut apa yang paling menentukan?</p>
+         </div>
+         <div class="p-3 bg-gray-50 rounded border-l-4 border-purple-500">
+          <p class="font-semibold text-gray-800">❓ Apakah ada miskonsepsi awal Anda?</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- 3. Perbandingan Analitis -->
+     <section id="perbandingan" class="tab-content hidden fade-in">
+      <h2 class="heading-serif text-3xl font-bold text-white mb-6">⚖️ Perbandingan Analitis</h2>
+      <div class="overflow-x-auto">
+       <div class="card-glass rounded-xl shadow-xl">
+        <table class="w-full text-sm">
+         <thead>
+          <tr class="border-b-2 border-purple-200">
+           <th class="px-6 py-4 text-left font-bold text-purple-800 bg-gradient-to-r from-purple-50 to-transparent">Aspek</th>
+           <th class="px-6 py-4 text-left font-bold text-purple-800 bg-gradient-to-r from-purple-50 to-transparent">🎯 Concept Attainment</th>
+           <th class="px-6 py-4 text-left font-bold text-purple-800 bg-gradient-to-r from-purple-50 to-transparent">📖 Ekspositori</th>
+          </tr>
+         </thead>
+         <tbody class="divide-y divide-gray-200">
+          <tr class="hover:bg-purple-50 transition">
+           <td class="px-6 py-4 font-bold text-gray-700">Pendekatan</td>
+           <td class="px-6 py-4 text-gray-600">Induktif (Contoh → Aturan)</td>
+           <td class="px-6 py-4 text-gray-600">Deduktif (Aturan → Contoh)</td>
+          </tr>
+          <tr class="hover:bg-purple-50 transition">
+           <td class="px-6 py-4 font-bold text-gray-700">Peran Mahasiswa</td>
+           <td class="px-6 py-4 text-gray-600">Aktif (Penemu konsep)</td>
+           <td class="px-6 py-4 text-gray-600">Pasif (Penerima)</td>
+          </tr>
+          <tr class="hover:bg-purple-50 transition">
+           <td class="px-6 py-4 font-bold text-gray-700">Fokus</td>
+           <td class="px-6 py-4 text-gray-600">Proses berpikir + Konten</td>
+           <td class="px-6 py-4 text-gray-600">Transfer konten</td>
+          </tr>
+          <tr class="hover:bg-purple-50 transition">
+           <td class="px-6 py-4 font-bold text-gray-700">Level Kognitif</td>
+           <td class="px-6 py-4 text-gray-600">Analisis, Evaluasi (HOTS)</td>
+           <td class="px-6 py-4 text-gray-600">Ingatan, Pemahaman (LOTS)</td>
+          </tr>
+          <tr class="hover:bg-purple-50 transition">
+           <td class="px-6 py-4 font-bold text-gray-700">Retensi Jangka Panjang</td>
+           <td class="px-6 py-4 text-green-600 font-semibold">Tinggi ⭐⭐⭐</td>
+           <td class="px-6 py-4 text-orange-600 font-semibold">Sedang-Rendah ⭐⭐</td>
+          </tr>
+          <tr class="hover:bg-purple-50 transition">
+           <td class="px-6 py-4 font-bold text-gray-700">Efisiensi Waktu</td>
+           <td class="px-6 py-4 text-orange-600 font-semibold">Lebih Lama ⏱️</td>
+           <td class="px-6 py-4 text-green-600 font-semibold">Cepat ⚡</td>
+          </tr>
+          <tr class="hover:bg-purple-50 transition">
+           <td class="px-6 py-4 font-bold text-gray-700">Miskonsepsi</td>
+           <td class="px-6 py-4 text-green-600 font-semibold">Berkurang ✓</td>
+           <td class="px-6 py-4 text-orange-600 font-semibold">Mungkin Terjadi ⚠️</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="mt-8 card-glass rounded-xl p-8 shadow-xl">
+       <h3 class="heading-serif text-2xl font-bold text-purple-800 mb-4">🔑 Rekomendasi Penggunaan</h3>
+       <div class="space-y-4">
+        <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+         <h4 class="font-bold text-blue-900 mb-2">🎯 Gunakan Concept Attainment Ketika:</h4>
+         <ul class="text-sm text-gray-700 space-y-1">
+          <li>✓ Siswa perlu memahami konsep mendalam, bukan hanya hafalan</li>
+          <li>✓ Topik memiliki atribut kritis yang perlu diidentifikasi</li>
+          <li>✓ Ada waktu cukup untuk eksplorasi dan diskusi</li>
+          <li>✓ Tujuan pembelajaran mencakup berpikir kritis dan analisis</li>
+         </ul>
+        </div>
+        <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-500">
+         <h4 class="font-bold text-orange-900 mb-2">📖 Gunakan Ekspositori Ketika:</h4>
+         <ul class="text-sm text-gray-700 space-y-1">
+          <li>✓ Pengenalan konsep baru yang perlu dipahami terlebih dahulu</li>
+          <li>✓ Waktu pembelajaran terbatas</li>
+          <li>✓ Siswa perlu struktur dan panduan yang jelas</li>
+          <li>✓ Materi bersifat faktual dan prosedural</li>
+         </ul>
+        </div>
+        <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+         <h4 class="font-bold text-green-900 mb-2">🔄 Kombinasikan Keduanya (Hybrid Approach):</h4>
+         <p class="text-sm text-gray-700">Gunakan ekspositori untuk pengenalan awal, lalu lanjutkan dengan concept attainment untuk pendalaman konsep.</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- 4. Studi Kasus Redoks -->
+     <section id="studi" class="tab-content hidden fade-in">
+      <h2 class="heading-serif text-3xl font-bold text-white mb-6">🧪 Studi Kasus: Reaksi Redoks</h2>
+      <div class="space-y-6"><!-- Approach Ekspositori -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <div class="flex items-center gap-3 mb-4"><span class="text-3xl">📖</span>
+         <h3 class="heading-serif text-2xl font-bold text-purple-800">Pendekatan EKSPOSITORI</h3>
+        </div>
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 space-y-4">
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-blue-600 text-white font-bold">1</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-blue-900">Guru Menjelaskan Definisi</h4>
+           <p class="text-sm text-gray-700 mt-1">"Oksidasi adalah proses kehilangan elektron. Reduksi adalah proses penerimaan elektron."</p>
+          </div>
+         </div>
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-blue-600 text-white font-bold">2</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-blue-900">Guru Mengajarkan Aturan Bilangan Oksidasi</h4>
+           <p class="text-sm text-gray-700 mt-1">Unsur bebas: 0, Unsur monatomik: muatannya, Oksigen: -2, dll.</p>
+          </div>
+         </div>
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-blue-600 text-white font-bold">3</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-blue-900">Guru Memberikan Contoh Reaksi</h4>
+           <p class="text-sm text-gray-700 mt-1">2Mg + O₂ → 2MgO (Mg dari 0 menjadi +2 = oksidasi, O dari 0 menjadi -2 = reduksi)</p>
+          </div>
+         </div>
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-blue-600 text-white font-bold">4</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-blue-900">Siswa Mengerjakan Soal Latihan</h4>
+           <p class="text-sm text-gray-700 mt-1">Identifikasi oksidasi dan reduksi dalam reaksi yang diberikan.</p>
+          </div>
+         </div>
+        </div>
+        <div class="mt-4 p-4 bg-blue-100 rounded-lg border-l-4 border-blue-600">
+         <p class="text-sm"><strong>⏱️ Waktu:</strong> 20-30 menit | <strong>💡 Output:</strong> Siswa tahu definisi &amp; aturan</p>
+        </div>
+       </div><!-- Approach Concept Attainment -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <div class="flex items-center gap-3 mb-4"><span class="text-3xl">🎯</span>
+         <h3 class="heading-serif text-2xl font-bold text-purple-800">Pendekatan CONCEPT ATTAINMENT</h3>
+        </div>
+        <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6 space-y-4">
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-green-600 text-white font-bold">1</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-green-900">Dosen Menyajikan Reaksi-Reaksi</h4>
+           <p class="text-sm text-gray-700 mt-1">Tanpa menjelaskan dulu konsep, hanya reaksi dan bilangan oksidasi unsurnya</p>
+          </div>
+         </div>
+         <div class="bg-white rounded p-4 mb-2">
+          <p class="text-xs font-bold text-green-700 mb-2">✅ CONTOH REDOKS:</p>
+          <ul class="text-xs space-y-1 mb-3">
+           <li>• Zn + Cu²⁺ → Zn²⁺ + Cu (Zn: 0→+2 | Cu: +2→0)</li>
+           <li>• Fe²⁺ → Fe³⁺ (Fe: +2→+3)</li>
+           <li>• Cl₂ + 2e⁻ → 2Cl⁻ (Cl: 0→-1)</li>
+          </ul>
+          <p class="text-xs font-bold text-red-700 mb-2">❌ BUKAN REDOKS:</p>
+          <ul class="text-xs space-y-1">
+           <li>• NaCl → Na⁺ + Cl⁻ (biloks tak berubah)</li>
+           <li>• CaCO₃ → CaO + CO₂ (biloks unsur tetap)</li>
+          </ul>
+         </div>
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-green-600 text-white font-bold">2</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-green-900">Siswa Menganalisis Pola</h4>
+           <p class="text-sm text-gray-700 mt-1">"Apa yang membedakan contoh dari bukan contoh? Unsur apa yang berubah biloksnya?"</p>
+          </div>
+         </div>
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-green-600 text-white font-bold">3</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-green-900">Siswa Merumuskan Konsep</h4>
+           <p class="text-sm text-gray-700 mt-1">Secara mandiri atau bersama dosen: "Reaksi redoks melibatkan perubahan bilangan oksidasi!"</p>
+          </div>
+         </div>
+         <div class="flex gap-4">
+          <div class="flex-shrink-0"><span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-green-600 text-white font-bold">4</span>
+          </div>
+          <div>
+           <h4 class="font-bold text-green-900">Pengujian Hipotesis</h4>
+           <p class="text-sm text-gray-700 mt-1">Dosen memberi reaksi baru: "Apakah ini redoks? Jelaskan berdasarkan konsep yang Anda temukan!"</p>
+          </div>
+         </div>
+        </div>
+        <div class="mt-4 p-4 bg-green-100 rounded-lg border-l-4 border-green-600">
+         <p class="text-sm"><strong>⏱️ Waktu:</strong> 40-50 menit | <strong>💡 Output:</strong> Siswa memahami &amp; bisa menerapkan konsep</p>
+        </div>
+       </div><!-- Perbandingan Hasil -->
+       <div class="card-glass rounded-xl p-8 shadow-xl">
+        <h3 class="heading-serif text-2xl font-bold text-purple-800 mb-4">📊 Perbandingan Hasil</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+         <div class="p-4 bg-blue-50 rounded-lg">
+          <h4 class="font-bold text-blue-900 mb-2">Ekspositori:</h4>
+          <ul class="text-sm text-gray-700 space-y-1">
+           <li>✓ Cepat dipahami</li>
+           <li>✓ Struktur jelas</li>
+           <li>⚠️ Mudah lupa</li>
+           <li>⚠️ Sulit transfer ke kasus baru</li>
+          </ul>
+         </div>
+         <div class="p-4 bg-green-50 rounded-lg">
+          <h4 class="font-bold text-green-900 mb-2">Concept Attainment:</h4>
+          <ul class="text-sm text-gray-700 space-y-1">
+           <li>✓ Pemahaman mendalam</li>
+           <li>✓ Mudah ditransfer</li>
+           <li>✓ Ingatan jangka panjang</li>
+           <li>⚠️ Memerlukan waktu lebih</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- 5. Evaluasi Diri -->
+     <section id="kuis" class="tab-content hidden fade-in">
+      <h2 class="heading-serif text-3xl font-bold text-white mb-6">✅ Evaluasi Diri - Kuis Interaktif</h2>
+      <div id="quiz-container" class="space-y-6"><!-- Quiz akan di-load di sini via JavaScript -->
+      </div>
+      <div id="quiz-results" class="hidden card-glass rounded-xl p-8 shadow-xl mt-6">
+       <h3 class="heading-serif text-2xl font-bold text-purple-800 mb-4">📈 Hasil Evaluasi Anda</h3>
+       <div class="grid grid-cols-3 gap-4 text-center">
+        <div class="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg">
+         <p class="text-3xl font-bold text-blue-600" id="score-display">0</p>
+         <p class="text-sm text-gray-600">Skor Anda</p>
+        </div>
+        <div class="p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg">
+         <p class="text-3xl font-bold text-purple-600" id="total-display">0</p>
+         <p class="text-sm text-gray-600">Total Soal</p>
+        </div>
+        <div class="p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg">
+         <p class="text-3xl font-bold text-green-600" id="percentage-display">0%</p>
+         <p class="text-sm text-gray-600">Persentase</p>
+        </div>
+       </div><button id="reset-quiz-btn" class="mt-6 w-full bg-gradient-to-r from-purple-600 to-purple-800 text-white font-bold py-3 rounded-lg hover:shadow-lg transition"> 🔄 Ulangi Kuis </button>
+      </div><!-- Responses Saved -->
+      <div class="mt-8 card-glass rounded-xl p-8 shadow-xl">
+       <h3 class="heading-serif text-xl font-bold text-purple-800 mb-4">📝 Jawaban Tersimpan Anda</h3>
+       <div id="responses-list" class="space-y-3">
+        <p class="text-gray-500">Jawaban Anda akan tampil di sini...</p>
+       </div>
+      </div>
+     </section>
+    </div>
+   </main><!-- Footer -->
+   <footer class="w-full bg-purple-900 text-white text-center py-4 mt-8">
+    <p class="text-sm">Bahan Ajar Interaktif untuk Calon Guru Kimia | © 2024</p>
+   </footer>
+  </div>
+  <script>
+    // Quiz data
+    const quizzes = [
+      {
+        id: "1",
+        question: "Model ekspositori menggunakan pendekatan apa?",
+        type: "multiple_choice",
+        options: ["Induktif (Contoh → Aturan)", "Deduktif (Aturan → Contoh)", "Eksperimental", "Observasional"],
+        correctAnswer: 1
+      },
+      {
+        id: "2",
+        question: "Siapa pengembang model Concept Attainment?",
+        type: "multiple_choice",
+        options: ["Bloom", "Jerome Bruner", "Piaget", "Vygotsky"],
+        correctAnswer: 1
+      },
+      {
+        id: "3",
+        question: "Manakah karakteristik utama Concept Attainment?",
+        type: "multiple_choice",
+        options: ["Berpusat pada guru", "Berpusat pada siswa sebagai penemu konsep", "Transfer konten langsung", "Hafalan konsep"],
+        correctAnswer: 1
+      },
+      {
+        id: "4",
+        question: "Dalam Concept Attainment, siswa menganalisis contoh dan bukan contoh untuk...",
+        type: "multiple_choice",
+        options: ["Menghafal aturan", "Mengidentifikasi atribut kritis konsep", "Mengikuti guru", "Menunggu penjelasan"],
+        correctAnswer: 1
+      },
+      {
+        id: "5",
+        question: "Manakah situasi yang paling cocok menggunakan ekspositori?",
+        type: "multiple_choice",
+        options: ["Mengembangkan berpikir kritis", "Waktu terbatas & pengenalan konsep awal", "Mendalam memahami konsep", "Analisis mendalam"],
+        correctAnswer: 1
+      }
+    ];
+
+    let currentQuizIndex = 0;
+    let userResponses = [];
+    let quizStarted = false;
+
+    // Initialize SDK and data
+    let allResponses = [];
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allResponses = data;
+        renderResponsesList();
+      }
+    };
+
+    const elementConfig = {
+      module_title: "Model Pembelajaran Kimia: Ekspositori & Concept Attainment"
+    };
+
+    const elementElement = {
+      defaultConfig: elementConfig,
+      onConfigChange: async (config) => {
+        const titleEl = document.getElementById("main-title");
+        if (titleEl) {
+          titleEl.textContent = config.module_title || elementConfig.module_title;
+        }
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ["module_title", config.module_title || elementConfig.module_title]
+      ])
+    };
+
+    // Initialize SDKs
+    (async () => {
+      if (window.elementSdk) {
+        await window.elementSdk.init(elementElement);
+      }
+      
+      if (window.dataSdk) {
+        await window.dataSdk.init(dataHandler);
+      }
+    })();
+
+    // Tab navigation
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tabName = btn.dataset.tab;
+        
+        // Hide all tabs
+        document.querySelectorAll(".tab-content").forEach((el) => {
+          el.classList.add("hidden");
+        });
+        
+        // Remove active class from all buttons
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("tab-active");
+          b.classList.add("tab-inactive");
+        });
+        
+        // Show selected tab
+        document.getElementById(tabName).classList.remove("hidden");
+        btn.classList.add("tab-active");
+        btn.classList.remove("tab-inactive");
+
+        // Initialize quiz if kuis tab is clicked
+        if (tabName === "kuis" && !quizStarted) {
+          renderQuiz();
+          quizStarted = true;
+        }
+      });
+    });
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      quizzes.forEach((quiz, index) => {
+        const quizCard = document.createElement("div");
+        quizCard.className = "card-glass rounded-xl p-6 shadow-lg fade-in";
+        
+        let optionsHTML = "";
+        if (quiz.type === "multiple_choice") {
+          optionsHTML = quiz.options.map((opt, optIndex) => `
+            <label class="flex items-center p-3 mb-2 rounded-lg cursor-pointer hover:bg-purple-50 transition border-2 border-transparent option-label" data-quiz-id="${quiz.id}" data-option="${optIndex}">
+              <input type="radio" name="quiz-${quiz.id}" value="${optIndex}" class="w-4 h-4 text-purple-600 quiz-option">
+              <span class="ml-3 text-gray-700">${opt}</span>
+            </label>
+          `).join("");
+        }
+
+        quizCard.innerHTML = `
+          <div class="flex items-start gap-3 mb-4">
+            <span class="text-2xl">📌</span>
+            <div class="flex-1">
+              <p class="text-sm text-purple-600 font-semibold">Soal ${index + 1} dari ${quizzes.length}</p>
+              <h4 class="text-lg font-bold text-gray-800">${quiz.question}</h4>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${optionsHTML}
+          </div>
+        `;
+
+        container.appendChild(quizCard);
+      });
+
+      // Add submit button
+      const submitBtn = document.createElement("button");
+      submitBtn.className = "w-full bg-gradient-to-r from-green-600 to-green-800 text-white font-bold py-3 rounded-lg hover:shadow-lg transition text-lg";
+      submitBtn.textContent = "✅ Selesaikan Kuis";
+      submitBtn.addEventListener("click", async () => {
+        await submitQuiz();
+      });
+
+      container.appendChild(submitBtn);
+
+      // Add event listeners for options
+      document.querySelectorAll(".quiz-option").forEach((input) => {
+        input.addEventListener("change", function() {
+          const label = this.closest(".option-label");
+          const quizId = label.dataset.quizId;
+          
+          // Remove previous selection for this quiz
+          document.querySelectorAll(`[data-quiz-id="${quizId}"]`).forEach((el) => {
+            el.classList.remove("border-purple-600", "bg-purple-50");
+            el.classList.add("border-transparent");
+          });
+          
+          // Add styling to selected option
+          label.classList.add("border-purple-600", "bg-purple-50");
+        });
+      });
+    }
+
+    async function submitQuiz() {
+      const responses = [];
+      let correctCount = 0;
+
+      quizzes.forEach((quiz) => {
+        const selected = document.querySelector(`input[name="quiz-${quiz.id}"]:checked`);
+        const isCorrect = selected && parseInt(selected.value) === quiz.correctAnswer;
+        
+        if (isCorrect) correctCount++;
+
+        const response = {
+          id: `${Date.now()}-${quiz.id}`,
+          type: "quiz_response",
+          question: quiz.question,
+          answer: selected ? quiz.options[parseInt(selected.value)] : "Tidak dijawab",
+          timestamp: new Date().toISOString()
+        };
+
+        responses.push(response);
+
+        // Save to data SDK
+        if (window.dataSdk) {
+          window.dataSdk.create(response);
+        }
+      });
+
+      userResponses = responses;
+
+      // Show results
+      document.getElementById("quiz-container").classList.add("hidden");
+      const resultsDiv = document.getElementById("quiz-results");
+      resultsDiv.classList.remove("hidden");
+
+      const percentage = Math.round((correctCount / quizzes.length) * 100);
+      document.getElementById("score-display").textContent = correctCount;
+      document.getElementById("total-display").textContent = quizzes.length;
+      document.getElementById("percentage-display").textContent = percentage + "%";
+
+      // Show feedback
+      const feedbackDiv = document.createElement("div");
+      feedbackDiv.className = "mt-6 p-4 rounded-lg " + 
+        (percentage >= 80 ? "bg-green-100 border-l-4 border-green-600" : 
+         percentage >= 60 ? "bg-yellow-100 border-l-4 border-yellow-600" : 
+         "bg-red-100 border-l-4 border-red-600");
+
+      const feedbackText = 
+        percentage >= 80 ? "🎉 Luar biasa! Anda memahami materi dengan baik!" :
+        percentage >= 60 ? "👍 Bagus! Namun perlu memperdalam beberapa konsep." :
+        "📚 Sebaiknya pelajari kembali materi ini.";
+
+      feedbackDiv.innerHTML = `<p class="font-semibold">${feedbackText}</p>`;
+      resultsDiv.insertBefore(feedbackDiv, document.getElementById("reset-quiz-btn"));
+    }
+
+    function renderResponsesList() {
+      const list = document.getElementById("responses-list");
+      if (allResponses.length === 0) {
+        list.innerHTML = '<p class="text-gray-500">Belum ada jawaban tersimpan</p>';
+        return;
+      }
+
+      list.innerHTML = allResponses.map((resp, idx) => `
+        <div class="p-3 bg-gray-50 rounded border-l-4 border-purple-500">
+          <p class="text-sm font-semibold text-gray-800">${idx + 1}. ${resp.question}</p>
+          <p class="text-sm text-gray-600 mt-1"><strong>Jawaban:</strong> ${resp.answer}</p>
+          <p class="text-xs text-gray-400 mt-1">📅 ${new Date(resp.timestamp).toLocaleString('id-ID')}</p>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("reset-quiz-btn")?.addEventListener("click", () => {
+      document.getElementById("quiz-results").classList.add("hidden");
+      document.getElementById("quiz-container").classList.remove("hidden");
+      renderQuiz();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d34cf5884177d63',t:'MTc3MTk5NzQxOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
